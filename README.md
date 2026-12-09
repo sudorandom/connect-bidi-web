@@ -1,5 +1,8 @@
 # connect-bidi-web
 
+> [!IMPORTANT]
+> This repository is archived. The WebTransport transport continues in [sudorandom/connect-wt](https://github.com/sudorandom/connect-wt), and connect-bidi-web.kmcd.dev now redirects there. The WebSocket drafts here are kept for reference.
+
 Full bidirectional streaming for [ConnectRPC](https://connectrpc.com) in the browser, over WebSockets and WebTransport.
 
 Browsers can't do full bidi streaming with the plain Connect protocol because fetch can't stream request bodies in every browser and network path. This project adds pluggable transports that carry the Connect envelope protocol over:
@@ -40,7 +43,7 @@ from JavaScript.
 | [`@sudorandom/connect-bidi-node`](https://www.npmjs.com/package/@sudorandom/connect-bidi-node) | Node.js WebSocket server adapter |
 | [`@sudorandom/connect-bidi-cloudflare`](https://www.npmjs.com/package/@sudorandom/connect-bidi-cloudflare) | Cloudflare Workers WebSocket server adapter |
 
-API references: [Go on pkg.go.dev](https://pkg.go.dev/github.com/sudorandom/connect-bidi-web) · [TypeScript on connect-bidi-web.kmcd.dev/docs](https://connect-bidi-web.kmcd.dev/docs/)
+API references: [Go on pkg.go.dev](https://pkg.go.dev/github.com/sudorandom/connect-bidi-web). `just docs` builds the TypeScript reference locally.
 
 > [!NOTE]
 > The Go packages build on connect-go **v2** and its new `Transport` API
@@ -199,17 +202,13 @@ CONNECT, because browsers that have seen the setting on an HTTP/2
 connection use it with no fallback. A deployment may confine upgrades to a
 path prefix, which is how the demo serves it beside draft 5.
 
-See the per-package READMEs for each draft's protocol reference, the
-[benchmarks](https://connect-bidi-web.kmcd.dev/#benchmarks) for what each
-choice costs, and the demo site's
-[conclusions](https://connect-bidi-web.kmcd.dev/#conclusions) for what the
-drafts settled.
+See the per-package READMEs for each draft's protocol reference. The demo
+site, which is no longer hosted, has benchmarks for what each choice costs
+and conclusions on what the drafts settled; run it locally with `just demo`.
 
 ## Demo
 
-`demo/` contains an Eliza chat demo that doubles as the project site. The Go server serves the same service three ways at once — plain Connect HTTP, WebSocket, and WebTransport — and a Cloudflare Workers variant serves it from workerd with WebSocket only (Workers can't terminate WebTransport).
-
-### Go server (all three transports)
+`demo/` contains an Eliza chat demo that doubled as the project site. The Go server serves the same service three ways at once: plain Connect HTTP, WebSocket, and WebTransport.
 
 ```sh
 mise install       # dev tools: go, node, buf, just, mkcert, wrangler, ...
@@ -233,14 +232,9 @@ Then open <https://localhost:4433> and pick a transport in the live demo.
 >   `network.http.http3.disable_when_third_party_roots_found` to `false` in
 >   `about:config`.
 
-### Cloudflare Workers (WebSocket only)
-
-```sh
-just demo-worker   # wrangler dev at http://localhost:8787
-```
-
-`npm run deploy` in `demo/worker` deploys it to your Cloudflare account; see
-[demo/worker/README.md](demo/worker/README.md).
+The site used to be hosted on Cloudflare Workers, WebSocket only because
+Workers can't terminate WebTransport. That worker now only redirects to
+connect-wt; see [demo/worker/README.md](demo/worker/README.md).
 
 ## Development
 

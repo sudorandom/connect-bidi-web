@@ -71,12 +71,6 @@ demo-h1: demo-build
     cd demo/go && ([ -f localhost.pem ] || (mkcert -install && mkcert localhost))
     cd demo/go && go run .
 
-# Run the Cloudflare Workers demo locally with wrangler (WebSocket only,
-# no WebTransport) at http://localhost:8787
-demo-worker: demo-build
-    npm --prefix demo/worker install
-    npm --prefix demo/worker run dev
-
 # Lint Go and protobuf
 lint:
     go vet ./...

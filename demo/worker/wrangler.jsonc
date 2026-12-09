@@ -14,18 +14,8 @@
   // non-production-branch builds) still get a visitable workers.dev URL;
   // production traffic stays on the custom domain only.
   "preview_urls": true,
-  "assets": {
-    // The built demo site; run `npm run build` in demo/web first.
-    "directory": "../web/dist",
-    // Assets normally win for matching GET requests; these paths must always
-    // reach the worker (WebSocket upgrades for each protocol draft, and RPCs)
-    "run_worker_first": [
-      "/websocket-draft1",
-      "/websocket-draft3",
-      "/websocket-draft4",
-      "/connectbidi.eliza.v1.ElizaService/*"
-    ]
-  },
+  // No static assets: the worker answers every request itself, with a
+  // redirect to the project's new home.
   "observability": {
     "enabled": true
   }

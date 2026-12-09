@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.0](https://github.com/sudorandom/connect-bidi-web/compare/v0.3.0...v0.4.0) (2026-12-09)
+
+
+### Features
+
+* add two additional drafts for websocket to experiment + benchmarks + a multi-protocol fallback transport ([bb1710f](https://github.com/sudorandom/connect-bidi-web/commit/bb1710f43070c0aeff2ab538e5af82ecb24573e7))
+* enable preview for cf workers ([770e862](https://github.com/sudorandom/connect-bidi-web/commit/770e86200688077895fa69a3da5a7906fe824284))
+* prevent webtransport from stalling 'auto' transport with the demo ([c42031e](https://github.com/sudorandom/connect-bidi-web/commit/c42031e2d0cc953191c42371cac049beff4d3dd6))
+
 ## [0.3.0](https://github.com/sudorandom/connect-bidi-web/compare/v0.2.1...v0.3.0) (2026-08-07)
 
 
